@@ -16,18 +16,17 @@
 
 ## 内容
 
-`ダーツ.ipynb` に次の6部が含まれます。
+共通処理（ボード定義・得点判定・着弾分布・期待値計算）は `darts.py` に切り出し、テーマ別Notebookからimportして使います。
 
-1. 着弾シミュレーション
-2. レーティングと σ の対応表
-3. 期待得点ヒートマップ
-4. COUNT-UP 戦略
-5. σ=1〜100mm における最適狙い位置の精密探索
-6. 01 GAMES 戦略
+- `darts.py` — 共通モジュール
+- `01_expected_score.ipynb` — 着弾シミュレーション、レーティングと σ の対応表、期待得点ヒートマップ、σ=1〜100mmにおける最適狙い位置の精密探索
+- `02_count_up.ipynb` — COUNT-UP 戦略
+- `03_zero_one.ipynb` — 01 GAMES 戦略（動的計画法、ipywidgetsによる対話表示）
+- `ダーツ.ipynb` — 分割前の全6部を含む元のNotebook
 
 ## 使い方
 
-Jupyter Notebook で `ダーツ.ipynb` を開き、上から順にセルを実行してください。主な使用ライブラリは NumPy、Matplotlib、SciPy です。
+Jupyter Notebook で各Notebookを開き、上から順にセルを実行してください（`darts.py` と同じフォルダに置く必要があります）。主な使用ライブラリは NumPy、Matplotlib、ipywidgets です。
 
 ## 今後の課題
 
