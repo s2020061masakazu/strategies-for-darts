@@ -1,0 +1,5 @@
+numpy>=1.24
+matplotlib>=3.9
+ipywidgets>=8.0
+# 任意: Excel貼り付け用TSVをクリップボードへコピーする場合のみ
+# pyperclip>=1.8
