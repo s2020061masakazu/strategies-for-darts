@@ -93,7 +93,7 @@ def get_dart_score(x: float, y: float, separate_bull: bool = False) -> tuple[int
         return number * 2, f"D{number}"
 
 
-def calculate_simulation_scores(x_arr: np.ndarray, y_arr: np.ndarray, separate_bull: bool = False):
+def calculate_simulation_scores(x_arr: np.ndarray, y_arr: np.ndarray, separate_bull: bool = False, sigma: float | None = None):
     """着弾座標の配列 (x_arr, y_arr) から全投分の得点配列、合計点、平均点を計算して出力する関数"""
     # get_dart_score の「スコア（第1戻り値）のみ」を取り出すベクトル化関数を作成
     score_func = np.vectorize(lambda x, y: get_dart_score(x, y, separate_bull)[0])
@@ -109,10 +109,11 @@ def calculate_simulation_scores(x_arr: np.ndarray, y_arr: np.ndarray, separate_b
     round_stats = mean_score * 3  # 1ラウンド(3本)あたりのスタッツ
 
     print("=" * 45)
-    print(f"【 {num_samples} 投 ダーツシミュレーション結果 】")
+    print(f"【 {len(scores)} 投 ダーツシミュレーション結果 】")
     print("=" * 45)
     print(f"試行回数 (N)       : {len(scores)} 本")
-    print(f"手ブレ (σ)         : {sigma} mm")
+    if sigma is not None:
+        print(f"手ブレ (σ)         : {sigma} mm")
     print(f"合計獲得ポイント   : {total_score} 点")
     print(f"1本あたりの平均点  : {mean_score:.2f} 点/本")
     print(f"1R(3本)スタッツ    : {round_stats:.2f} 点/ラウンド")
